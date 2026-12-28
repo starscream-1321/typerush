@@ -1,75 +1,816 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101522" />
-  <title>FocusForge — Make today count</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10110f">
+<title>TypeRush — Find Your Flow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #10110f;
+    --card: #191b18;
+    --card2: #25201f;
+    --text: #f0f2e9;
+    --muted: #858b7d;
+    --accent: #D40000;
+    --border: #382626;
+    --red: #ff6b6b;
+    --green: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #421010 0%, transparent 42%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    padding: 0 7%;
+}
+
+header {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-right {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+main {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 0 45px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    letter-spacing: -4px;
+    line-height: 1.1;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.stat-value {
+    display: block;
+    font-size: 35px;
+    font-weight: 700;
+    margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+}
+
+.stat:first-child .stat-value {
+    color: var(--accent);
+}
+
+.test-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.test-top, .test-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.test-top > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.duration-options {
+    display: flex;
+    gap: 6px;
+}
+
+.duration {
+    background: var(--card2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: .2s;
+}
+
+.duration:hover, .duration.active {
+    background: var(--accent);
+    color: #171a12;
+    border-color: var(--accent);
+}
+
+.quote {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    line-height: 2;
+    letter-spacing: .3px;
+    margin: 35px 0 25px;
+    color: #686e63;
+    min-height: 120px;
+    overflow-wrap: anywhere;
+}
+
+.quote span.correct {
+    color: var(--green);
+}
+
+.quote span.incorrect {
+    color: var(--red);
+    background: #ff6b6b20;
+    border-radius: 3px;
+}
+
+.quote span.current {
+    border-left: 2px solid var(--accent);
+    margin-left: -2px;
+}
+
+#input {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    background: #121410;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    outline: none;
+    transition: border .2s;
+}
+
+#input:focus {
+    border-color: var(--accent);
+}
+
+#input::placeholder {
+    color: #62675c;
+}
+
+.test-bottom {
+    margin-top: 18px;
+}
+
+#status {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#restart, #try-again {
+    background: var(--accent);
+    color: #171a12;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#restart:hover, #try-again:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.result {
+    margin-top: 25px;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    animation: appear .4s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.result-grid div {
+    background: var(--card2);
+    padding: 20px 10px;
+    border-radius: 10px;
+}
+
+.result-grid span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.result-grid strong {
+    font-family: 'DM Mono', monospace;
+    font-size: 27px;
+    color: var(--accent);
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    max-width: 950px;
+    margin: 65px auto 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 5%;
+    }
+
+    header {
+        height: 70px;
+    }
+
+    .hero {
+        padding: 55px 0 35px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .stat {
+        padding: 15px 5px;
+    }
+
+    .stat-value {
+        font-size: 25px;
+    }
+
+    .test-card {
+        padding: 18px;
+    }
+
+    .test-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quote {
+        font-size: 16px;
+        line-height: 1.9;
+        margin: 25px 0;
+    }
+
+    .test-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .result-grid strong {
+        font-size: 21px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">◎</span> focusforge</a>
-      <div class="date-wrap"><span class="live-dot"></span><span id="today">YOUR DAY, YOUR PACE</span></div>
-    </header>
 
-    <section class="hero">
-      <div>
-        <p class="eyebrow">A LITTLE PROGRESS ADDS UP</p>
-        <h1>Make room for<br><span>what matters.</span></h1>
-        <p class="hero-copy">One focused session. One small win. Then another.</p>
-      </div>
-      <div class="streak-card">
-        <span class="streak-icon">✦</span>
-        <div><strong id="sessionCount">0</strong><small>sessions completed</small></div>
-      </div>
-    </section>
+<header>
+    <div class="logo">Type<span>Rush.</span></div>
+    <div class="header-right">SPEED • FOCUS • PRECISION</div>
+</header>
 
-    <section class="dashboard">
-      <article class="panel timer-panel">
-        <div class="panel-heading"><div><p class="eyebrow">DEEP WORK</p><h2>Focus timer</h2></div><span class="tag">25 MIN</span></div>
-        <div class="mode-switch">
-          <button class="mode active" data-minutes="25">Focus</button>
-          <button class="mode" data-minutes="5">Short break</button>
-          <button class="mode" data-minutes="15">Long break</button>
+<main>
+
+<section class="hero">
+    <p class="eyebrow">THE ULTIMATE TYPING TEST</p>
+    <h1>Find your <span>flow.</span></h1>
+    <p class="subtitle">How fast can your fingers really go?</p>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <span class="stat-label">WPM</span>
+        <span class="stat-value" id="wpm">0</span>
+    </div>
+
+    <div class="stat">
+        <span class="stat-label">ACCURACY</span>
+        <span class="stat-value" id="accuracy">100%</span>
+    </div>
+
+    <div class="stat">
+        <span class="stat-label">TIME LEFT</span>
+        <span class="stat-value" id="timer">30</span>
+    </div>
+</section>
+
+<section class="test-card">
+
+    <div class="test-top">
+        <span>TYPE THE TEXT BELOW</span>
+
+        <div class="duration-options">
+            <button class="duration active" data-time="30">30s</button>
+            <button class="duration" data-time="60">60s</button>
+            <button class="duration" data-time="120">120s</button>
         </div>
-        <div class="timer-ring" id="timerRing">
-          <div class="timer-inner"><div id="timer">25:00</div><p id="timerStatus">READY WHEN YOU ARE</p></div>
-        </div>
-        <div class="timer-actions">
-          <button class="primary-btn" id="startBtn">Start focus</button>
-          <button class="reset-btn" id="resetBtn" aria-label="Reset timer">↺</button>
-        </div>
-        <p class="timer-hint">Put distractions away. You’ve got this.</p>
-      </article>
+    </div>
 
-      <article class="panel tasks-panel">
-        <div class="panel-heading"><div><p class="eyebrow">YOUR PRIORITIES</p><h2>Today’s checklist</h2></div><span class="task-count" id="taskCount">0 / 0</span></div>
-        <form id="taskForm" class="task-form">
-          <input id="taskInput" type="text" maxlength="90" placeholder="Add something you want to finish…" autocomplete="off" />
-          <button type="submit" aria-label="Add task">＋</button>
-        </form>
-        <div id="taskList" class="task-list">
-          <div class="empty-state"><span>✧</span><p>Your next win starts here.</p><small>Add a task to get moving.</small></div>
+    <div class="quote" id="quote"></div>
+
+    <textarea
+        id="input"
+        placeholder="Click here and start typing..."
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+    ></textarea>
+
+    <div class="test-bottom">
+        <span id="status">Ready when you are.</span>
+        <button id="restart">↻ Restart test</button>
+    </div>
+
+</section>
+
+<section id="result" class="result hidden">
+    <p class="eyebrow">TEST COMPLETED</p>
+    <h2>Your results are in.</h2>
+
+    <div class="result-grid">
+        <div>
+            <span>WPM</span>
+            <strong id="final-wpm">0</strong>
         </div>
-        <div class="task-footer"><span><span class="tiny-dot"></span> Saved on this device</span><button id="clearDone" class="text-btn">Clear completed</button></div>
-      </article>
-    </section>
 
-    <section class="quote-bar">
-      <span class="quote-mark">“</span>
-      <p id="quote">You don’t have to see the whole staircase. Just take the first step.</p>
-      <span class="quote-author">— MARTIN LUTHER KING JR.</span>
-      <button id="newQuote" class="quote-next" aria-label="New quote">↗</button>
-    </section>
+        <div>
+            <span>Accuracy</span>
+            <strong id="final-accuracy">0%</strong>
+        </div>
 
-    <footer><span>FOCUSFORGE <span class="footer-dot">•</span> BUILT FOR THE NEXT SMALL WIN</span><span>YOUR PROGRESS STAYS YOURS.</span></footer>
-  </main>
-  <script src="script.js"></script>
+        <div>
+            <span>Correct characters</span>
+            <strong id="final-chars">0</strong>
+        </div>
+    </div>
+
+    <button id="try-again">Try again →</button>
+</section>
+
+</main>
+
+<footer>
+    <p>Built for speed. Designed for focus.</p>
+    <p>
+        © 2026 TypeRush |
+        <a href="https://github.com/starskream-1321"
+           target="_blank"
+           rel="noopener noreferrer">
+            starskream-1321
+        </a>
+    </p>
+</footer>
+
+<script>
+
+// =====================================
+// 1. GET HTML ELEMENTS
+// =====================================
+
+const quoteElement = document.getElementById("quote");
+const inputElement = document.getElementById("input");
+
+const wpmElement = document.getElementById("wpm");
+const accuracyElement = document.getElementById("accuracy");
+const timerElement = document.getElementById("timer");
+
+const statusElement = document.getElementById("status");
+const resultElement = document.getElementById("result");
+
+const restartButton = document.getElementById("restart");
+const tryAgainButton = document.getElementById("try-again");
+
+
+// =====================================
+// 2. TEST DATA
+// =====================================
+
+const paragraphs = [
+    "Success is not something that happens overnight. It comes from small efforts repeated every single day. Keep learning, stay curious and never stop improving yourself.",
+
+    "Programming is the art of solving problems. Every line of code brings a new opportunity to learn something interesting. Practice makes difficult concepts easier over time.",
+
+    "Technology is changing the world faster than ever before. Creativity and curiosity help us understand new ideas and build solutions that make everyday life better.",
+
+    "The best way to learn something new is to start doing it. Mistakes are part of the journey. Stay consistent, trust the process and celebrate every small victory.",
+
+    "Great developers are not people who never make mistakes. They are people who understand their mistakes, learn from them and keep building better things."
+];
+
+
+// =====================================
+// 3. GAME VARIABLES
+// =====================================
+
+let currentParagraph = "";
+let selectedTime = 30;
+let timeLeft = 30;
+
+let timerInterval = null;
+let startTime = null;
+
+let testStarted = false;
+let testFinished = false;
+
+
+// =====================================
+// 4. LOAD A NEW PARAGRAPH
+// =====================================
+
+function loadParagraph() {
+
+    currentParagraph =
+        paragraphs[Math.floor(Math.random() * paragraphs.length)];
+
+    quoteElement.innerHTML = "";
+
+    currentParagraph.split("").forEach(character => {
+
+        const span = document.createElement("span");
+
+        span.textContent = character;
+
+        quoteElement.appendChild(span);
+
+    });
+
+}
+
+
+// =====================================
+// 5. UPDATE CHARACTER COLORS
+// =====================================
+
+function updateCharacters() {
+
+    const typedText = inputElement.value;
+
+    const characters = quoteElement.querySelectorAll("span");
+
+    characters.forEach((span, index) => {
+
+        span.classList.remove("correct", "incorrect", "current");
+
+        if (index < typedText.length) {
+
+            if (typedText[index] === currentParagraph[index]) {
+                span.classList.add("correct");
+            } else {
+                span.classList.add("incorrect");
+            }
+
+        }
+
+        if (index === typedText.length) {
+            span.classList.add("current");
+        }
+
+    });
+
+}
+
+
+// =====================================
+// 6. CALCULATE WPM AND ACCURACY
+// =====================================
+
+function calculateStats() {
+
+    const typedText = inputElement.value;
+
+    let correctCharacters = 0;
+
+    for (let i = 0; i < typedText.length; i++) {
+
+        if (typedText[i] === currentParagraph[i]) {
+            correctCharacters++;
+        }
+
+    }
+
+    const wrongCharacters = typedText.length - correctCharacters;
+
+    const accuracy = typedText.length === 0
+        ? 100
+        : (correctCharacters / typedText.length) * 100;
+
+    let elapsedSeconds = startTime
+        ? (Date.now() - startTime) / 1000
+        : 0;
+
+    elapsedSeconds = Math.max(elapsedSeconds, 1);
+
+    const wpm = Math.round(
+        (correctCharacters / 5) / (elapsedSeconds / 60)
+    );
+
+    wpmElement.textContent = wpm;
+
+    accuracyElement.textContent = Math.round(accuracy) + "%";
+
+    return {
+        wpm,
+        accuracy,
+        correctCharacters,
+        wrongCharacters
+    };
+
+}
+
+
+// =====================================
+// 7. START THE TIMER
+// =====================================
+
+function startTimer() {
+
+    if (testStarted || testFinished) return;
+
+    testStarted = true;
+
+    startTime = Date.now();
+
+    statusElement.textContent = "Typing test in progress...";
+
+    timerInterval = setInterval(() => {
+
+        timeLeft--;
+
+        timerElement.textContent = timeLeft;
+
+        calculateStats();
+
+        if (timeLeft <= 0) {
+            finishTest();
+        }
+
+    }, 1000);
+
+}
+
+
+// =====================================
+// 8. FINISH THE TEST
+// =====================================
+
+function finishTest() {
+
+    if (testFinished) return;
+
+    testFinished = true;
+
+    clearInterval(timerInterval);
+
+    inputElement.disabled = true;
+
+    statusElement.textContent = "Test completed!";
+
+    const stats = calculateStats();
+
+    document.getElementById("final-wpm").textContent =
+        stats.wpm;
+
+    document.getElementById("final-accuracy").textContent =
+        Math.round(stats.accuracy) + "%";
+
+    document.getElementById("final-chars").textContent =
+        stats.correctCharacters;
+
+    resultElement.classList.remove("hidden");
+
+}
+
+
+// =====================================
+// 9. HANDLE TYPING
+// =====================================
+
+inputElement.addEventListener("input", () => {
+
+    if (testFinished) return;
+
+    if (inputElement.value.length > currentParagraph.length) {
+        inputElement.value = inputElement.value.slice(
+            0,
+            currentParagraph.length
+        );
+    }
+
+    if (inputElement.value.length > 0 && !testStarted) {
+        startTimer();
+    }
+
+    updateCharacters();
+
+    calculateStats();
+
+    if (inputElement.value.length === currentParagraph.length) {
+        finishTest();
+    }
+
+});
+
+
+// =====================================
+// 10. CHANGE TEST DURATION
+// =====================================
+
+document.querySelectorAll(".duration").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (testStarted && !testFinished) return;
+
+        document.querySelectorAll(".duration").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        selectedTime = Number(button.dataset.time);
+
+        resetTest();
+
+    });
+
+});
+
+
+// =====================================
+// 11. RESET TEST
+// =====================================
+
+function resetTest() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    timeLeft = selectedTime;
+
+    startTime = null;
+
+    testStarted = false;
+
+    testFinished = false;
+
+    inputElement.value = "";
+
+    inputElement.disabled = false;
+
+    wpmElement.textContent = "0";
+
+    accuracyElement.textContent = "100%";
+
+    timerElement.textContent = timeLeft;
+
+    statusElement.textContent = "Ready when you are.";
+
+    resultElement.classList.add("hidden");
+
+    loadParagraph();
+
+    updateCharacters();
+
+    inputElement.focus();
+
+}
+
+
+// =====================================
+// 12. BUTTON EVENTS
+// =====================================
+
+restartButton.addEventListener("click", resetTest);
+
+tryAgainButton.addEventListener("click", () => {
+
+    resetTest();
+
+    inputElement.focus();
+
+});
+
+
+// =====================================
+// 13. INITIALIZE WEBSITE
+// =====================================
+
+resetTest();
+
+</script>
+
 </body>
 </html>
