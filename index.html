@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101522" />
+  <title>FocusForge — Make today count</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">◎</span> focusforge</a>
+      <div class="date-wrap"><span class="live-dot"></span><span id="today">YOUR DAY, YOUR PACE</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A LITTLE PROGRESS ADDS UP</p>
+        <h1>Make room for<br><span>what matters.</span></h1>
+        <p class="hero-copy">One focused session. One small win. Then another.</p>
+      </div>
+      <div class="streak-card">
+        <span class="streak-icon">✦</span>
+        <div><strong id="sessionCount">0</strong><small>sessions completed</small></div>
+      </div>
+    </section>
+
+    <section class="dashboard">
+      <article class="panel timer-panel">
+        <div class="panel-heading"><div><p class="eyebrow">DEEP WORK</p><h2>Focus timer</h2></div><span class="tag">25 MIN</span></div>
+        <div class="mode-switch">
+          <button class="mode active" data-minutes="25">Focus</button>
+          <button class="mode" data-minutes="5">Short break</button>
+          <button class="mode" data-minutes="15">Long break</button>
+        </div>
+        <div class="timer-ring" id="timerRing">
+          <div class="timer-inner"><div id="timer">25:00</div><p id="timerStatus">READY WHEN YOU ARE</p></div>
+        </div>
+        <div class="timer-actions">
+          <button class="primary-btn" id="startBtn">Start focus</button>
+          <button class="reset-btn" id="resetBtn" aria-label="Reset timer">↺</button>
+        </div>
+        <p class="timer-hint">Put distractions away. You’ve got this.</p>
+      </article>
+
+      <article class="panel tasks-panel">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR PRIORITIES</p><h2>Today’s checklist</h2></div><span class="task-count" id="taskCount">0 / 0</span></div>
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" maxlength="90" placeholder="Add something you want to finish…" autocomplete="off" />
+          <button type="submit" aria-label="Add task">＋</button>
+        </form>
+        <div id="taskList" class="task-list">
+          <div class="empty-state"><span>✧</span><p>Your next win starts here.</p><small>Add a task to get moving.</small></div>
+        </div>
+        <div class="task-footer"><span><span class="tiny-dot"></span> Saved on this device</span><button id="clearDone" class="text-btn">Clear completed</button></div>
+      </article>
+    </section>
+
+    <section class="quote-bar">
+      <span class="quote-mark">“</span>
+      <p id="quote">You don’t have to see the whole staircase. Just take the first step.</p>
+      <span class="quote-author">— MARTIN LUTHER KING JR.</span>
+      <button id="newQuote" class="quote-next" aria-label="New quote">↗</button>
+    </section>
+
+    <footer><span>FOCUSFORGE <span class="footer-dot">•</span> BUILT FOR THE NEXT SMALL WIN</span><span>YOUR PROGRESS STAYS YOURS.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
